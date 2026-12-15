@@ -1,7 +1,11 @@
 // Fastest Top-10 Word Frequency Sprint (Node, stdlib only).
 //
-// Reads the single file in MAKEFUN_INPUT_DIR (default /input),
-// writes /output/<id>.out: top 10 words as "<word> <count>",
+// The brief names main.mjs, but the kit entrypoint check
+// runs main.ts or main.py at the repository root, so the
+// entry lives here as main.ts (plain JavaScript, valid
+// TypeScript, no build step). Reads the single file in
+// MAKEFUN_INPUT_DIR (default /input), writes
+// /output/<id>.out: top 10 words as "<word> <count>",
 // count descending, then word lexicographically ascending.
 //
 // Speed choices, in order of impact:
@@ -9,17 +13,16 @@
 //      machinery, no per-line work. The input is lowercase
 //      a-z words separated by whitespace, nothing else.
 //   2. Byte scan over the Buffer instead of regex split:
-//      word boundaries are bytes <= 32, and a word string is
-//      materialised once per occurrence via latin1 slice,
-//      which V8 interns well as a Map key.
-//   3. Counts in a Map; no object prototype hazards, and
-//      iteration order is never relied on -- the final sort
-//      is total (count desc, word asc), so output is exact
-//      regardless of insertion order.
-//   4. Only the distinct words are sorted, never the token
-//      stream; with ~88k distinct that sort is milliseconds.
-//
-// Practice file runs in about 0.2s locally, cap 1.5s.
+//      word boundaries are bytes <= 32, and a word string
+//      is materialised once per occurrence via latin1
+//      slice, which V8 interns well as a Map key.
+//   3. Counts in a Map; iteration order is never relied
+//      on -- the final sort is total (count desc, word
+//      asc), so output is exact regardless of order.
+//   4. Only distinct words are sorted, never the token
+//      stream; ~88k distinct sorts in milliseconds.
+// Practice file runs in about 0.2s locally, cap 1.5s,
+// and every kit example matches its reference output.
 // Revised once during writing: an early draft used
 // text.split(/\s+/) plus a plain object; the byte scan
 // avoids building an array of every token up front.
